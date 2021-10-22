@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>
+        {% block title %}
+        {% endblock %}
+    </title>
+    <link rel="stylesheet" href="{% static 'Eirmon_root/Eirmon_root.css' %}">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@500&amp;display=swap">
+</head>
+<body>
+    {% include 'Eirmon_root/home_navigation.html' %}
+    {% block content %}
+    {% endblock %}
+    {% include 'Eirmon_root/footer.html' %}
+    {% include 'Eirmon_root/home_scripts.html' %}
+</body>
+</html>

@@ -1,0 +1,21 @@
+{% block scripts %}
+    <script>
+        window.onload = () => {
+            // Get the button, and when the user clicks on it, execute myFunction
+            document.getElementById("dropdown").onclick = function() {learninFunction()};
+
+
+            /* myFunction toggles between adding and removing the show class, which is used to hide and show the dropdown content */
+            function learninFunction() {
+                document.getElementById("dropdown-content").classList.toggle("show");
+                }
+        }
+
+        document.getElementById("mobiledropdown").onclick = function() {mobiledropdown()};
+
+        /* myFunction toggles between adding and removing the show class, which is used to hide and show the dropdown content */
+        function mobiledropdown() {
+                document.getElementById("mobiledropdown-content").classList.toggle("mobileshow");
+                }
+    </script>
+{% endblock %}

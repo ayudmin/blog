@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>
+        {% block title %}
+        {% endblock title %}
+    </title>
+    <link rel="stylesheet" href="{% static 'Eirmon_root/Eirmon_root.css' %}">
+    <link rel="stylesheet" href="{% static 'Eirmon_root/dashboard.css' %}">
+    <link href="{% static 'Eirmon_root/fontawesome.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Eirmon_root/solid.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Eirmon_root/brands.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Eirmon_root/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'Eirmon_root/master.css' %}" rel="stylesheet">
+    <link href="{% static 'Eirmon_root/flag-icon.min.css' %}" rel="stylesheet">
+</head>
+
+<body>
+    <div class="wrapper" id="Eirmon">
+        <div id="body" class="active">
+        {% include 'Eirmon_root/dashboard_navigation.html' %}
+        {% block content %}
+        {% endblock %}
+        </div>
+    </div>
+    {% include 'Eirmon_root/dashboard_scripts.html' %}
+</body>
+
+</html>

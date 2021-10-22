@@ -1,0 +1,7 @@
+
+<h3>Hello from ShopHomePage</h3>
+{% for shop in shop_product_list %}
+    <p>{{ shop.name }}</p>
+    <p> -- {{ shop.description }}</p>
+    <p> ssp{{ shop.price }}</p>
+{% endfor %}

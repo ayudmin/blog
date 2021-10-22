@@ -1,0 +1,320 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}
+Eirmon Shop | Dashboard
+{% endblock title %}
+{% block content %}
+{% if messages %}
+<ul style="padding-top: 10px; padding-right: 2rem;">
+        {% for message in messages %}
+            <div class="alert alert-success col-lg-6 col-sm-12 col-xs-12 text-center mx-auto" role="alert">
+                <li class="{{ message.tags }}" id="message" >{{ message }}</li>
+            </div>
+        {% endfor %}
+    </ul>
+{% endif %}
+{% if agent %}
+    <div class="content">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-12 page-header">
+                    <div class="page-pretitle">Overview</div>
+                    <h2 class="page-title">Dashboard</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                    <div class="card">
+                        <div class="content">
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="detail text-center">
+                                        <p class="detail-subtitle">Points</p>
+                                        <span class="number">{{ user_point }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer">
+                                <hr />
+                                <div class="stats">
+                                    <i class="fas fa-calendar"></i> Total Points
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                    <div class="card">
+                        <div class="content">
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="detail text-center">
+                                        <p class="detail-subtitle">Balance (SSP)</p>
+                                        <span class="number">{{ user_balance }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer">
+                                <hr />
+                                <div class="stats">
+                                    <i class="fas fa-calendar"></i>Total Available Balance
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                    <div class="card">
+                        <div class="content">
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="detail text-center">
+                                        <p class="detail-subtitle">BALANCE ($)</p>
+                                        <span class="number">{{ user_usd }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer">
+                                <hr />
+                                <div class="stats">
+                                    <i class="fas fa-stopwatch"></i> Total Amount in Dollars
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                    <div class="card">
+                        <div class="content">
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="detail text-center">
+                                        <p class="detail-subtitle">Transactions</p>
+                                        <span class="number">{{ transactions }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer">
+                                <hr />
+                                <div class="stats">
+                                    <i class="fas fa-envelope-open-text"></i>Total Number of Transactions
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                    <div class="card">
+                        <div class="content">
+                            <div class="row">
+                                <div class="col-sm-8">
+                                    <div class="detail text-center">
+                                        <p class="detail-subtitle">Agent Balance</p>
+                                        <span class="number">{{ system_balance.total }}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="footer">
+                                <hr />
+                                <div class="stats">
+                                    <i class="fas fa-envelope-open-text"></i>System Balance ({{ system_balance.currency|upper }})
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+            <div class="col-md-12 page-header">
+                <div class="page-pretitle">OTHERS</div>
+                <h2 class="page-title">Quick links</h2>
+            </div>
+        </div>
+            <div class="card-body">
+            <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Buy Points</button></a>
+            <a href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Shop</button></a>
+            <a href="{% url 'Eirmon_credit:Eirmon_credit_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Transfer</button></a>
+            <a href="https://wa.me/+211922876530" target="_blank" ><button type="button" class="btn btn-info mb-2">Request for Deposit</button></a>
+        </div>
+            <div class="row">
+                <div class="col-md-12 page-header">
+                    <div class="page-pretitle">Recent</div>
+                    <h2 class="page-title">Transactions</h2>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12 col-lg-12">
+                    <div class="card">
+                        <div class="card-header">{{ date|date:'d-m-Y' }}</div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Description</th>
+                                            <th>Date</th>
+                                            <th>Amount</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    {% for transaction in user_transactions %}
+                                        <tr>
+                                            <th scope="row">{{ transaction.id }}</th>
+                                            <td>{{ transaction.description }}</td>
+                                            <td>{{ transaction.date|date:'d-m-Y' }}</td>
+                                            <td>{{ transaction.amount }}</td>
+                                        </tr>
+                                    {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 page-header">
+                <div class="page-pretitle">Overview</div>
+                <h2 class="page-title">Dashboard</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                <div class="card">
+                    <div class="content">
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <div class="detail text-center">
+                                    <p class="detail-subtitle">Points</p>
+                                    <span class="number">{{ user_point }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer">
+                            <hr />
+                            <div class="stats">
+                                <i class="fas fa-calendar"></i> Total Points
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                <div class="card">
+                    <div class="content">
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <div class="detail text-center">
+                                    <p class="detail-subtitle">Balance (SSP)</p>
+                                    <span class="number">{{ user_balance }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer">
+                            <hr />
+                            <div class="stats">
+                                <i class="fas fa-calendar"></i>Total Available Balance
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                <div class="card">
+                    <div class="content">
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <div class="detail text-center">
+                                    <p class="detail-subtitle">BALANCE ($)</p>
+                                    <span class="number">{{ user_usd }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer">
+                            <hr />
+                            <div class="stats">
+                                <i class="fas fa-stopwatch"></i> Total Amount in Dollars
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
+                <div class="card">
+                    <div class="content">
+                        <div class="row">
+                            <div class="col-sm-8">
+                                <div class="detail text-center">
+                                    <p class="detail-subtitle">Transactions</p>
+                                    <span class="number">{{ transactions }}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="footer">
+                            <hr />
+                            <div class="stats">
+                                <i class="fas fa-envelope-open-text"></i>Total Number of Transactions
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 page-header">
+                <div class="page-pretitle">OTHERS</div>
+                <h2 class="page-title">Quick links</h2>
+            </div>
+        </div>
+        <div class="card-body">
+            <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Buy Points</button></a>
+            <a href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Shop</button></a>
+            <a href="{% url 'Eirmon_credit:Eirmon_credit_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Credit</button></a>
+            <a href="https://wa.me/+211922876530" target="_blank" ><button type="button" class="btn btn-info mb-2">Request for Deposit</button></a>
+        </div>
+        <div class="row">
+            <div class="col-md-12 page-header">
+                <div class="page-pretitle">Recent</div>
+                <h2 class="page-title">Transactions</h2>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12 col-lg-12">
+                <div class="card">
+                    <div class="card-header">{{ date|date:'d-m-Y' }}</div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Description</th>
+                                        <th>Date</th>
+                                        <th>Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                {% for transaction in user_transactions %}
+                                    <tr>
+                                        <th scope="row">{{ transaction.id }}</th>
+                                        <td>{{ transaction.description }}</td>
+                                        <td>{{ transaction.date|date:'d-m-Y' }}</td>
+                                        <td>{{ transaction.amount }}</td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

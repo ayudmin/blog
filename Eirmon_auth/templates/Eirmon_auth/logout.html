@@ -1,0 +1,38 @@
+{% extends 'Eirmon_auth/auth_base.html' %}
+{% block title %}
+Eirmon Shop | Logout - Authentication
+{% endblock %}
+{% block content %}
+<div class="bg-gray-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md">
+    <h2 class="mt-6 text-center text-3xl leading-9 font-extrabold text-gray-900">Action Required</h2>
+  </div>
+  <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md mrl">
+    <div class="bg-white text-center py-8 px-4 shadow sm:rounded-lg sm:px-10 rounded-md">
+      <p class="text-black text-xl font-bold">Do you really want to log out<span role="img" aria-label="Confused?"> 🤔</span></p>
+      <form action="{% url 'logout' %}" method="POST">
+        {% csrf_token %}
+          <button type="submit" class="w-full mt-3 flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-red-500  hover:bg-indigo-500 focus:outline-none focus:border-indigo-700 focus:shadow-outline-indigo active:bg-indigo-700 transition duration-150 ease-in-out">Continue logout?</button>
+      </form>
+      <a href="/">
+        <button type="button" class="w-full mt-3 flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-500 focus:outline-none focus:border-indigo-700 focus:shadow-outline-indigo active:bg-indigo-700 transition duration-150 ease-in-out">Head Back?</button>
+      </a>
+    </div>
+  </div>
+  
+ 
+</div>
+<hr class='new5'>
+<div class="bg-gray-100 flex flex-col justify-center py-612 sm:px-6 lg:px-8">
+  <div class="sm:mx-auto sm:w-full sm:max-w-md "> 
+    <h2 class="mt-6 text-center text-3xl leading-9 font-extrabold text-gray-900">Must have Products</h2>
+    <div>
+      <ul>
+        <li>Product1</li>
+        <li>Product2</li>
+        <li>Product3</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}  

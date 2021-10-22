@@ -1,0 +1,120 @@
+{% block navbar %}
+ <div id="root">
+        <div class="relative bg-white shadow">
+            <div class="topnav max-w-7x1 mx-auto px-4 sm:px-6">
+                <div class="flex justify-between items-center py-6 md:justify-start md:space-x-10">
+                    <div class="Ig:w-0 Ig:flex-1">
+                        <div class="flex flex-row items-center">
+                            <a href="#">
+                                <a  class="p1-5 text-3x1 text-gray-500 hoover:text-gray-600 transition duration-300 ease-in-out active" aria-current="page"  href="{% url 'Eirmon_root:Eirmon_root_homepage' %}">Eirmon</a>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="-mr-2 -my-2 md:hidden">
+                        <button type="button" id="mobiledropdown" onclick="mobiledropdown()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    {% if user.is_authenticated %}
+                    <nav class="hidden md:flex space-x-10">
+                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="{% url 'Eirmon_root:Eirmon_root_dashboardpage' %}">Dashboard</a>
+                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="">Shop</a>
+                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2" style="font-size: 18px;" href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}">Exchange</a>
+                    </nav>
+                    {% endif %}
+                    <div class="hidden md:flex items-center justify-end space-x-8 md:flex-1 lg:w-0">
+                        <ul class="flex flex-">
+                         {% if user.is_authenticated %}
+                            <li class="nav-item px-2 signup">
+                                <a class="text-white px-3 py-2 bg-red-500 hover:bg-red-600 rounded border border-red-600 shadow font-semibold transition duration-500 ease-in-out" href="{% url 'logout' %}">
+                                    Logout
+                                </a>
+                            </li>
+                            {% else %}
+                            <li>
+                                <a class="px-4 py-2 text-gray-700 hover:text-gray-900 font-medium transition duration-500 ease-in-out hover:rounded hover:bg-gray-200 rounded text-gray-900"  style="font-size: 18px;" href="{% url 'login' %}">
+                                    Login
+                                </a>
+                            </li>
+                            <li class="nav-item px-2 signup">
+                                <a class="text-white px-3 py-2 bg-red-500 hover:bg-red-600 rounded border border-red-600 shadow font-semibold transition duration-500 ease-in-out" href="{% url 'signup' %}">
+                                    Join Today
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </div>
+                </div>
+                <div  id="mobiledropdown-content" style="transition: transform 200ms ease 0s, opacity 200ms ease 0s; opacity: 1;">
+                    <div class="absolute top-0 inset-x-0 p-2 transition transform origin-top-right md:hidden z-50">
+                        <div class="rounded-lg shadow-lg">
+                            <div class="rounded-lg shadow-xs bg-white divide-y-2 divide-gray-50">
+                                <div class="pt-5 pb-6 px-5 space-y-6">
+                                    <div class="flex items-center justify-between">
+                                        <a aria-current="page" class="active" href="/">
+                                            <p class="h-8 w-auto" src="/static/media/logo.b070938f.svg" alt="Eirmon">Eirmon</p></a>
+                                            <div class="-mr-2">
+                                                <button type="button" id="mobiledropdown" onclick="mobiledropdown()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                                                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                                    </svg>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div>
+                                            {% if user.is_authenticated %}
+                                            <nav class="grid row-gap-8">
+                                                <div class="cursor-pointer -m-3 p-3 flex items-center space-x-3 rounded-md  transition ease-in-out duration-150">
+                                                    <div class="text-base leading-6 font-medium text-gray-900">
+                                                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="/pricing">Dashboard</a>
+                                                    </div>
+                                                </div>
+                                                 <div class="cursor-pointer -m-3 p-3 flex items-center space-x-3 rounded-md  transition ease-in-out duration-150">
+                                                    <div class="text-base leading-6 font-medium text-gray-900">
+                                                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="/pricing">Shop</a>
+                                                    </div>
+                                                </div>
+                                                <div class="cursor-pointer -m-3 p-3 flex items-center space-x-3 rounded-md  transition ease-in-out duration-150">
+                                                    <div class="text-base leading-6 font-medium text-gray-900">
+                                                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="/pricing">Exchange</a>
+                                                    </div>
+                                                </div>
+                                            </nav>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="py-6 px-5 space-y-6">
+                                        <div class="space-y-6">
+                                                          {% if user.is_authenticated %}
+                                            <span class="w-full flex rounded-md shadow-sm">
+                                                <a class="cursor-pointer w-full flex items-center justify-center px-4 py-2 border border-transparent text-base leading-6 font-medium rounded-md text-white bg-red-600 hover:bg-red-500 focus:outline-none focus:border-red-700 focus:shadow-outline-red active:bg-red-700 transition ease-in-out duration-150" href="{% url 'logout' %}">
+                                                    Logout
+                                                </a>
+                                            </span>
+                                            {% else %}
+                                            <span class="w-full flex rounded-md shadow-sm">
+                                                <a class="cursor-pointer w-full flex items-center justify-center px-4 py-2 border border-transparent text-base leading-6 font-medium rounded-md text-white bg-red-600 hover:bg-red-500 focus:outline-none focus:border-red-700 focus:shadow-outline-red active:bg-red-700 transition ease-in-out duration-150" href="{% url 'signup' %}">
+                                                    Sign up
+                                                </a>
+                                            </span>
+                                            <p class="text-center text-base leading-6 font-medium text-gray-500">
+                                                Have an account?
+                                                <a class="cursor-pointer text-red-600 hover:text-red-500 transition ease-in-out duration-150" href="{% url 'login' %}">
+                                                    Sign in
+                                                </a>
+                                            </p>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+    <div style="position: fixed; z-index: 9999;">
+    </div>
+{% endblock %}

@@ -1,0 +1,57 @@
+
+
+.bg-green {
+    background-color: #4eb72b;
+}
+
+#bg-green{
+    background-color: #4eb72b;
+
+}
+.listing-none{
+    list-style: none;
+}
+
+#Eirmon {
+    font-family: system-ui,-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,'Noto Sans',sans-serif,'Apple Color Emoji','Segoe UI Emoji','Segoe UI Symbol','Noto Color Emoji';
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+}
+
+.size-change{
+    font-size: 18px;
+}
+
+.font-medium {
+    font-weight: 500;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.rounded {
+    border-radius: .25rem;
+}
+
+.bg-red-500 {
+    --bg-opacity: 1;
+    background-color: rgba(223,45,68,var(--bg-opacity));
+}
+
+.border-red-600, .border-red-700 {
+    --border-opacity: 1;
+    border-color: rgba(219,22,47,var(--border-opacity));
+}
+
+.border {
+    border-width: 1px;
+}
+
+.bolding {
+    font-weight: 900;
+}
+
+#inline {
+    display: table-cell;
+}

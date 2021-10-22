@@ -1,0 +1,81 @@
+{% extends 'dashboard_base.html' %}
+{% block title %}
+Eirmon Shop | Credit
+{% endblock title %}
+{% block content %}
+<div class="content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 page-header">
+                <div class="page-pretitle">Overview</div>
+                <h2 class="page-title">Withdraw</h2>
+            </div>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+            <div class="col-lg-6">
+                <div class="card">
+                    <div class="card-header">Withdraw from Account </div>
+                    <div class="card-body">
+                        <h5 class="card-title">Currency</h5>
+
+                         <form accept-charset="utf-8" method="POST">
+                             {% csrf_token %}
+                             <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="currency" id="radio1" value="pounds">
+                                  <label class="form-check-label" for="currency">
+                                    Pounds
+                                  </label>
+                             </div>
+                             <div class="form-check">
+                                  <input class="form-check-input" type="radio" name="currency" id="radio2" value="dollars">
+                                  <label class="form-check-label" for="currency">
+                                    Dollars
+                                  </label>
+                             </div>
+                              <div class="mb-3 mt-3 ">
+                                  <label for="amount" class="form-label">Amount</label>
+                                  <input type="number" name="amount" placeholder="Amount" class="form-control">
+                              </div>
+                              <div class="form-check">
+                                  <input class="form-check-input" type="checkbox" name="checkbox" id="check2">
+                                  <label class="form-check-label" for="check2">
+                                    I agree to Eirmon Shop Terms and Conditions
+                                  </label>
+                              </div>
+                              {% if error %}
+                                  <div class="mb-6">
+                                    <div style="transition: transform 200ms ease 0s, opacity 200ms ease 0s; opacity: 1;">
+                                        <div class="rounded-md bg-red-600 p-4 mb-3">
+                                            <div class="flex">
+                                                <div class="flex-shrink-0">
+                                                    <svg class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd">
+                                                        </path>
+                                                    </svg>
+                                                </div>
+                                                <div class="ml-3">
+                                                    <p class="text-sm font-medium text-white">{{ error }}</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                              {% endif %}
+                              <div class="mb-1 mt-2">
+                                  <button type="submit" class="btn btn-primary">Submit</button>
+                              </div>
+                         </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+                <p class="card-title">Other Businesses.</p>
+          <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info mb-2">Buy Points</button></a>
+          <a href="{% url 'Eirmon_root:Eirmon_root_dashboardpage' %}"><button type="button" class="btn btn-info mb-2">Dashboard</button></a>
+          <a href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}"><button type="button" class="btn btn-info mb-2">Shop</button></a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
