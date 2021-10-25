@@ -2,12 +2,13 @@ from django.shortcuts import render
 from Eirmon_credit.models import Balance, Transaction, SystemBalance, Agent
 import datetime
 from django.core.exceptions import ObjectDoesNotExist
+from django.contrib.auth.decorators import login_required
 
 
 def Eirmon_Home_Page(request):
     return render(request, 'Eirmon_root/home.html')
 
-
+@login_required
 def Eirmon_Dashboard_Page(request):
     user = request.user
     user_cash = Balance.objects.get(user=user)

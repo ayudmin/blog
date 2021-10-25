@@ -20,7 +20,7 @@ def CreditHomePage(request):
         }
         return render(request, 'Eirmon_credit/home.html')
     else:
-        try:
+        # try:
             username = request.POST['username']
             amount = int(request.POST['amount'])
             if user.username != username:
@@ -34,15 +34,16 @@ def CreditHomePage(request):
                             receiver_user_points.user_points = receiver_user_points.user_points + amount
                             sender_user_points.save()
                             receiver_user_points.save()
-                            msg = "Transaction Success"
-                            user = Balance.objects.get(user=request.user)
+                            # msg = "Transaction Success"
+                            messages.success(request, 'Transfer Successful.')
+                            # user = Balance.objects.get(user=user)
                             date = datetime.date.today()
                             transaction = Transaction.objects.create(description='Transfer', date=date,
                                                                      amount=str(amount), user=user,
                                                                      receiver=username)
                             transaction.save()
                             return render(request, 'Eirmon_credit/home.html',
-                                          {"balance": user.balance, "msg": msg})
+                                          {"balance": sender_user_points.user_points })
                         else:
                             context = {
                                 'error': 'amount entered is more than available points or invalid'
@@ -64,11 +65,11 @@ def CreditHomePage(request):
                 }
                 return render(request, 'Eirmon_credit/home.html', context)
 
-        except ValueError:
-            context = {
-                'error': 'Incomplete Form Submission'
-            }
-            return render(request, 'Eirmon_credit/home.html', context)
+        # except ValueError:
+        #     context = {
+        #         'error': 'Incomplete Form Submission 1'
+        #     }
+        #     return render(request, 'Eirmon_credit/home.html', context)
 
 def Points_Purchase(request):
     user_balance = Balance.objects.get(user=request.user)
@@ -80,6 +81,7 @@ def Points_Purchase(request):
     return render(request, 'Eirmon_credit/credit_transfer.html')
 
 # Sending money To fellow users
+@login_required
 def CreditView(request):
     user = request.user
     if request.method == 'GET':
@@ -185,6 +187,7 @@ def CreditView(request):
             return render(request, 'Eirmon_credit/credit_transfer.html', context)
 
 # Depositing money into user account via Agent
+@login_required
 def AgentCredit(request):
     user = request.user
     if request.method == 'GET':
@@ -345,94 +348,112 @@ def AgentCredit(request):
             return render(request, 'Eirmon_credit/topup.html', context)
 
 # Withdrawing money from user account via Agent
+@login_required
 def AgentDebit(request):
     user = request.user
     if request.method == 'GET':
-        context = {
-            'form': UserBalanceDebit,
-        }
-        return render(request, 'Eirmon_credit/agent_withdraw.html', context)
-    else:
-        username = request.POST['username']
         try:
-            agent_user = str(user.username)
-            withdrawer_user = User.objects.get(username=username)
-            withdraw_code = request.POST['code']
-            if withdrawer_user:
-                if user.username != withdrawer_user.username:
-                    try:
-                        agent = Agent.objects.get(user=user)
-                        withdrawer_balance = Balance.objects.get(user=withdrawer_user)
-                        system_balance = SystemBalance.objects.get(agent=agent)
-                        if system_balance and agent:
-                            withdraw = Withdraw.objects.get(code=withdraw_code, user=withdrawer_user)
-                            if withdraw.is_valid:
-                                user_is_restricted = RestrictedUser.objects.get(user=withdrawer_user)
-                                amount = withdraw.amount
-                                if system_balance.agent == agent and system_balance.currency == 'pounds':
-                                    if system_balance.total >= amount > 0:
-                                        if withdrawer_balance.balance >= amount:
-                                            system_balance.total = system_balance.total + amount
-                                            withdrawer_balance.balance = withdrawer_balance.balance - amount
-                                            system_balance.save()
-                                            withdrawer_balance.save()
-                                            withdraw.is_valid = False
-                                            withdraw.save()
-                                            user_is_restricted.is_able = True
-                                            user_is_restricted.save()
-                                            date = datetime.date.today()
-                                            transaction = Transaction.objects.create(description='Withdraw', date=date,amount=str(amount),user=withdrawer_user, receiver=agent_user)
-                                            transaction.save()
-                                            messages.success(request, 'Withdraw Successful.')
-                                            return render(request, 'Eirmon_credit/transactions.html')
-
-                                        else:
-                                            print('amount entered is more than available balance or invalid')
-                                    else:
-                                        print('Insufficient funds in account')
-                                elif system_balance.agent == agent and system_balance.currency == 'dollars':
-                                    if system_balance.total >= amount > 0:
-                                        if withdrawer_balance.usd_balance >= amount:
-                                            system_balance.total = system_balance.total + amount
-                                            withdrawer_balance.usd_balance = withdrawer_balance.usd_balance - amount
-                                            system_balance.save()
-                                            withdrawer_balance.save()
-                                            withdraw.is_valid = False
-                                            withdraw.save()
-                                            user_is_restricted.is_able = True
-                                            user_is_restricted.save()
-                                            date = datetime.date.today()
-                                            transaction = Transaction.objects.create(description='Withdraw',
-                                                                                     date=date,
-                                                                                     amount=str(amount),
-                                                                                     user=withdrawer_user,
-                                                                                     receiver=agent_user)
-                                            transaction.save()
-                                            messages.success(request, 'Withdraw Successful.')
-                                            return render(request, 'Eirmon_credit/transactions.html')
-
-                                        else:
-                                            print('amount entered is more than available balance or invalid')
-                                    else:
-                                        print('Insufficient funds in account')
-                                else:
-                                    print('System Currency can not be verified wee')
-                            else:
-                                print('Invalid Code ')
-                        else:
-                            print('User not agent')
-                            print(user)
-
-                    except ObjectDoesNotExist:
-                        print('user doesnt exist')
-                else:
-                    print('Error transaction prohibited')
-            else:
-                print('No Matching User Found')
+            agent = Agent.objects.get(user=user)
+            if agent:
+                context = {
+                    'form': UserBalanceDebit,
+                }
+                return render(request, 'Eirmon_credit/agent_withdraw.html', context)
         except ObjectDoesNotExist:
-            print('No data entered')
+            context = {
+                'Forbiden': 'You are not authorized to access this resource',
+            }
+            return render(request, 'Eirmon_credit/forbiden.html', context)
+    else:
+        try:
+            agent = Agent.objects.get(user=user)
+            if agent:
+                username = request.POST['username']
+                try:
+                    agent_user = str(user.username)
+                    withdrawer_user = User.objects.get(username=username)
+                    withdraw_code = request.POST['code']
+                    if withdrawer_user:
+                        if user.username != withdrawer_user.username:
+                            try:
+                                agent = Agent.objects.get(user=user)
+                                withdrawer_balance = Balance.objects.get(user=withdrawer_user)
+                                system_balance = SystemBalance.objects.get(agent=agent)
+                                if system_balance and agent:
+                                    withdraw = Withdraw.objects.get(code=withdraw_code, user=withdrawer_user)
+                                    if withdraw.is_valid:
+                                        user_is_restricted = RestrictedUser.objects.get(user=withdrawer_user)
+                                        amount = withdraw.amount
+                                        if system_balance.agent == agent and system_balance.currency == 'pounds':
+                                            if system_balance.total >= amount > 0:
+                                                if withdrawer_balance.balance >= amount:
+                                                    system_balance.total = system_balance.total + amount
+                                                    withdrawer_balance.balance = withdrawer_balance.balance - amount
+                                                    system_balance.save()
+                                                    withdrawer_balance.save()
+                                                    withdraw.is_valid = False
+                                                    withdraw.save()
+                                                    user_is_restricted.is_able = True
+                                                    user_is_restricted.save()
+                                                    date = datetime.date.today()
+                                                    transaction = Transaction.objects.create(description='Withdraw', date=date,amount=str(amount),user=withdrawer_user, receiver=agent_user)
+                                                    transaction.save()
+                                                    messages.success(request, 'Withdraw Successful.')
+                                                    return render(request, 'Eirmon_credit/transactions.html')
+
+                                                else:
+                                                    print('amount entered is more than available balance or invalid')
+                                            else:
+                                                print('Insufficient funds in account')
+                                        elif system_balance.agent == agent and system_balance.currency == 'dollars':
+                                            if system_balance.total >= amount > 0:
+                                                if withdrawer_balance.usd_balance >= amount:
+                                                    system_balance.total = system_balance.total + amount
+                                                    withdrawer_balance.usd_balance = withdrawer_balance.usd_balance - amount
+                                                    system_balance.save()
+                                                    withdrawer_balance.save()
+                                                    withdraw.is_valid = False
+                                                    withdraw.save()
+                                                    user_is_restricted.is_able = True
+                                                    user_is_restricted.save()
+                                                    date = datetime.date.today()
+                                                    transaction = Transaction.objects.create(description='Withdraw',
+                                                                                             date=date,
+                                                                                             amount=str(amount),
+                                                                                             user=withdrawer_user,
+                                                                                             receiver=agent_user)
+                                                    transaction.save()
+                                                    messages.success(request, 'Withdraw Successful.')
+                                                    return render(request, 'Eirmon_credit/transactions.html')
+
+                                                else:
+                                                    print('amount entered is more than available balance or invalid')
+                                            else:
+                                                print('Insufficient funds in account')
+                                        else:
+                                            print('System Currency can not be verified wee')
+                                    else:
+                                        print('Invalid Code ')
+                                else:
+                                    print('User not agent')
+                                    print(user)
+
+                            except ObjectDoesNotExist:
+                                print('user doesnt exist')
+                        else:
+                            print('Error transaction prohibited')
+                    else:
+                        print('No Matching User Found')
+                except ObjectDoesNotExist:
+                    print('No data entered')
+        except ObjectDoesNotExist:
+            context = {
+                'Forbiden': 'You are not authorized to access this resource',
+            }
+            return render(request, 'Eirmon_credit/forbiden.html', context)
 
 # User Deposit and validation
+@login_required
 def User_Deposit(request):
     if request.method == 'GET':
         context = {
@@ -487,6 +508,7 @@ def User_Deposit(request):
             return render(request, 'Eirmon_credit/user_deposit.html', context)
 
 # User Withdraw request and withdraw code creation
+@login_required
 def User_withdraw(request):
     user = request.user
     if request.method == 'GET':
