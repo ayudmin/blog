@@ -3,6 +3,16 @@
 Eirmon Shop | Credit
 {% endblock title %}
 {% block content %}
+{% if messages %}
+<ul style="padding-top: 10px; padding-right: 2rem;">
+    {% for message in messages %}
+        <div class="alert alert-success col-lg-6 col-sm-12 col-xs-12 text-center mx-auto" role="alert">
+            <li class="{{ message.tags }}" id="message" >{{ message }}</li>
+            <li class="{{ message.tags }}" id="message" >Remaining Available Points is: {{ balance }}</li>
+        </div>
+    {% endfor %}
+</ul>
+{% endif %}
 <div class="content">
     <div class="container">
         <div class="row">
@@ -74,10 +84,10 @@ Eirmon Shop | Credit
             </div>
         </div>
         <div class="card-body">
-            <a href="{% url 'Eirmon_root:Eirmon_root_dashboardpage' %}"><button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#exampleModal">Dashboard</button></a>
-            <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#exampleModal">Exchange</button></a>
-            <a href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}"><button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#exampleModal">Shop</button></a>
-            <a href="{% url 'Eirmon_credit:Eirmon_credit_credit' %}"><button type="button" class="btn btn-info" data-bs-toggle="modal" data-bs-target="#exampleModal">Transfer</button></a>
+            <a href="{% url 'Eirmon_root:Eirmon_root_dashboardpage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Dashboard</button></a>
+            <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Exchange</button></a>
+            <a href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Shop</button></a>
+            <a href="{% url 'Eirmon_credit:Eirmon_credit_credit' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Transfer</button></a>
         </div>
     </div>
 </div>
