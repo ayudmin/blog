@@ -11,6 +11,25 @@ Eirmon Shop | Credit
                 <h2 class="page-title">Withdraw</h2>
             </div>
         </div>
+          {% if error %}
+              <div class="mb-6">
+                <div style="transition: transform 200ms ease 0s, opacity 200ms ease 0s; opacity: 1;">
+                    <div class="rounded-md bg-red-600 p-4 mb-3">
+                        <div class="flex">
+                            <div class="flex-shrink-0">
+                                <svg class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd">
+                                    </path>
+                                </svg>
+                            </div>
+                            <div class="ml-3">
+                                <p class="text-sm font-medium text-white">{{ error }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          {% endif %}
         <div class="row" style="margin-top: 10px;">
             <div class="col-lg-6">
                 <div class="card">
@@ -42,7 +61,7 @@ Eirmon Shop | Credit
                                     I agree to Eirmon Shop Terms and Conditions
                                   </label>
                               </div>
-                              {% if error %}
+                              {% if error_check %}
                                   <div class="mb-6">
                                     <div style="transition: transform 200ms ease 0s, opacity 200ms ease 0s; opacity: 1;">
                                         <div class="rounded-md bg-red-600 p-4 mb-3">
@@ -54,7 +73,7 @@ Eirmon Shop | Credit
                                                     </svg>
                                                 </div>
                                                 <div class="ml-3">
-                                                    <p class="text-sm font-medium text-white">{{ error }}</p>
+                                                    <p class="text-sm font-medium text-white">{{ error_check }}</p>
                                                 </div>
                                             </div>
                                         </div>

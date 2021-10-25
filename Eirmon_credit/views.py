@@ -344,7 +344,6 @@ def AgentCredit(request):
             }
             return render(request, 'Eirmon_credit/topup.html', context)
 
-
 # Withdrawing money from user account via Agent
 def AgentDebit(request):
     user = request.user
@@ -496,109 +495,147 @@ def User_withdraw(request):
         }
         return render(request, 'Eirmon_credit/withdraw.html', context)
     else:
-        amount = int(request.POST['amount'])
-        withdraw_code_length = len(str(amount))
-        if withdraw_code_length == 1:
-            withdraw_code_length += 4
-        elif withdraw_code_length > 5:
-            withdraw_code_length = 5
-        elif withdraw_code_length == 2:
-            withdraw_code_length += 3
-        elif withdraw_code_length == 3:
-            withdraw_code_length += 2
-        elif withdraw_code_length == 4:
-            withdraw_code_length += 1
-        else:
-            withdraw_code_length = 5
-        withdraw_code_length
-        print(withdraw_code_length)
-        characters = list('abc123defg456hijkl789mnopqrstuvwxyz')
-        withdrawcodelist = []
-        withdraw_code = ''
-        if request.POST.get('checkbox'):
-            error = 'Missing fields detected'
-            user_is_restricted = RestrictedUser.objects.get(user=user)
-            if user_is_restricted.is_able:
-                try:
-                    print('checked')
-                    user_balance = Balance.objects.get(user=user)
-                    currency = request.POST['currency']
-                    withdraws = Withdraw.objects.all()
-                    if withdraws:
-                        for withdraw in withdraws:
-                            withdrawcodelist.append(withdraw.code)
-                            newwithdrawlist = withdrawcodelist
-                        newwithdrawlist
-                        for x in range(withdraw_code_length):
-                            withdraw_code += random.choice(characters)
-                        withdraw_code
-                        if withdraw_code not in newwithdrawlist:
-                            new_withdraw_code = withdraw_code
-                            if amount and currency:
-                                try:
-                                    if currency == 'pounds' and amount > 0:
-                                        if user_balance.balance >= amount:
+        DictKeyError = 'Invalid currency'
+        try:
+            amount = int(request.POST['amount'])
+            withdraw_code_length = len(str(amount))
+            if withdraw_code_length == 1:
+                withdraw_code_length += 4
+            elif withdraw_code_length > 5:
+                withdraw_code_length = 5
+            elif withdraw_code_length == 2:
+                withdraw_code_length += 3
+            elif withdraw_code_length == 3:
+                withdraw_code_length += 2
+            elif withdraw_code_length == 4:
+                withdraw_code_length += 1
+            else:
+                withdraw_code_length = 5
+            withdraw_code_length
+            characters = list('abc123defg456hijkl789mnopqrstuvwxyz')
+            withdrawcodelist = []
+            withdraw_code = ''
+            try:
+                if request.POST.get('checkbox'):
+                    error = 'Missing fields detected'
+                    user_is_restricted = RestrictedUser.objects.get(user=user)
+                    if user_is_restricted.is_able:
+                        try:
+                            user_balance = Balance.objects.get(user=user)
+                            currency = request.POST['currency']
+                            withdraws = Withdraw.objects.all()
+                            if withdraws:
+                                for withdraw in withdraws:
+                                    withdrawcodelist.append(withdraw.code)
+                                    newwithdrawlist = withdrawcodelist
+                                newwithdrawlist
+                                for x in range(withdraw_code_length):
+                                    withdraw_code += random.choice(characters)
+                                withdraw_code
+                                if withdraw_code not in newwithdrawlist:
+                                    new_withdraw_code = withdraw_code
+                                    if amount and currency:
+                                        try:
+                                            if currency == 'pounds' and amount > 0:
+                                                if user_balance.balance >= amount:
+                                                        withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,amount=amount, currency='pounds')
+                                                        withdraw.save()
+                                                        user_is_restricted.is_able = False
+                                                        user_is_restricted.save()
+                                                else:
+                                                    context = {
+                                                        'error': 'Insufficient funds in Account'
+                                                    }
+                                                    return render(request, 'Eirmon_credit/withdraw.html', context)
+                                            elif currency == 'dollars'  and amount > 0:
+                                                if user_balance.usd_balance >= amount:
+                                                        withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,
+                                                                                           amount=amount, currency='dollars')
+                                                        withdraw.save()
+                                                        user_is_restricted.is_able = False
+                                                        user_is_restricted.save()
+                                                else:
+                                                    context = {
+                                                        'error': 'Insufficient funds in Account'
+                                                    }
+                                                    return render(request, 'Eirmon_credit/withdraw.html', context)
+                                            else:
+                                                print('Amount Entered is invalid or Currency can not be verified')
+                                        except error as e:
+                                            context = {
+                                                'error': e
+                                            }
+                                            return render(request, 'Eirmon_credit/withdraw.html', context)
+                                    else:
+                                        print('Both currency and amount must be selected')
+                                else:
+                                    print('Code already exists1')
+
+                            else:
+                                if amount and currency:
+                                    for x in range(withdraw_code_length):
+                                        withdraw_code += random.choice(characters)
+                                        new_withdraw_code = withdraw_code
+                                    new_withdraw_code
+                                    try:
+                                        if currency == 'pounds' and amount > 0:
+                                            if user_balance.balance >= amount:
                                                 withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,amount=amount, currency='pounds')
                                                 withdraw.save()
                                                 user_is_restricted.is_able = False
                                                 user_is_restricted.save()
-                                        else:
-                                            print('Requested Amount is more than available Balance')
-                                    elif currency == 'dollars'  and amount > 0:
-                                        if user_balance.usd_balance >= amount:
+                                            else:
+                                                context = {
+                                                    'error': 'Insufficient funds in Account'
+                                                }
+                                                return render(request, 'Eirmon_credit/withdraw.html', context)
+                                        elif currency == 'dollars'  and amount > 0:
+                                            if user_balance.usd_balance >= amount:
                                                 withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,
                                                                                    amount=amount, currency='dollars')
                                                 withdraw.save()
                                                 user_is_restricted.is_able = False
                                                 user_is_restricted.save()
+                                            else:
+                                                context = {
+                                                    'error': 'Insufficient funds in Account'
+                                                }
+                                                return render(request, 'Eirmon_credit/withdraw.html', context)
                                         else:
-                                            print('Requested Amount is more than available Balance')
-                                    else:
-                                        print('Amount Entered is invalid or Currency can not be verified')
-                                except error as e:
-                                    print(e)
-                            else:
-                                print('Both currency and amount must be selected')
-                        else:
-                            print('Code already exists1')
-
-                    else:
-                        if amount and currency:
-                            for x in range(withdraw_code_length):
-                                withdraw_code += random.choice(characters)
-                                new_withdraw_code = withdraw_code
-                            new_withdraw_code
-                            try:
-                                if currency == 'pounds' and amount > 0:
-                                    if user_balance.balance >= amount:
-                                        withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,amount=amount, currency='pounds')
-                                        withdraw.save()
-                                        user_is_restricted.is_able = False
-                                        user_is_restricted.save()
-                                    else:
-                                        print('Requested Amount is more than available Balance')
-                                elif currency == 'dollars'  and amount > 0:
-                                    if user_balance.usd_balance >= amount:
-                                        withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,
-                                                                           amount=amount, currency='dollars')
-                                        withdraw.save()
-                                        user_is_restricted.is_able = False
-                                        user_is_restricted.save()
-                                    else:
-                                        print('Requested Amount is more than available Balance')
+                                            print('Amount Entered is invalid or Currency can not be verified')
+                                    except error as e:
+                                        context = {
+                                            'error': e
+                                        }
+                                        return render(request, 'Eirmon_credit/withdraw.html', context)
                                 else:
-                                    print('Amount Entered is invalid or Currency can not be verified')
-                            except error as e:
-                                print(e)
-                        else:
-                            print('Both currency and amount must be selected')
-                except:
-                    print(error)
-            else:
-                print('Action Restricted')
-        else:
+                                    print('Both currency and amount must be selected')
+                        except:
+                            context = {
+                                'error': error
+                            }
+                            return render(request, 'Eirmon_credit/withdraw.html', context)
+                    else:
+                        print('Action Restricted')
+                else:
+                    context = {
+                        'error_check': 'You must agree our terms and conditions'
+                    }
+                    return render(request, 'Eirmon_credit/withdraw.html', context)
+            except MultiValueDictKeyError:
+                context = {
+                    'error': DictKeyError,
+                }
+                return render(request, 'Eirmon_credit/topup.html', context)
+
+        except ObjectDoesNotExist:
             context = {
-                'error': 'You must agree our terms and conditions'
+                'error':'Incomplete Form Submission or Unknown username',
+            }
+            return render(request, 'Eirmon_credit/withdraw.html', context)
+        except ValueError:
+            context = {
+                'error': 'Invalid Amount Entered',
             }
             return render(request, 'Eirmon_credit/withdraw.html', context)
 
