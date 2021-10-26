@@ -2,32 +2,32 @@
 <html lang="en">
 {% load static %}
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <title>
         {% block title %}
         {% endblock title %}
     </title>
-    <link rel="stylesheet" href="{% static 'Eirmon_root/Eirmon_root.css' %}">
+    <meta charset="utf-8">
     <link rel="stylesheet" href="{% static 'Eirmon_root/dashboard.css' %}">
-    <link href="{% static 'Eirmon_root/fontawesome.min.css' %}" rel="stylesheet">
-    <link href="{% static 'Eirmon_root/solid.min.css' %}" rel="stylesheet">
-    <link href="{% static 'Eirmon_root/brands.min.css' %}" rel="stylesheet">
-    <link href="{% static 'Eirmon_root/bootstrap.min.css' %}" rel="stylesheet">
-    <link href="{% static 'Eirmon_root/master.css' %}" rel="stylesheet">
-    <link href="{% static 'Eirmon_root/flag-icon.min.css' %}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 
-<body>
-    <div class="wrapper" id="Eirmon">
-        <div id="body" class="active">
+<body onload="updateClock(); setInterval('updateClock()', 1000 )" >
         {% include 'Eirmon_root/dashboard_navigation.html' %}
         {% block content %}
         {% endblock %}
-        </div>
-    </div>
-    {% include 'Eirmon_root/dashboard_scripts.html' %}
+        {% include 'Eirmon_root/dashboard_scripts.html' %}
 </body>
 
+</html>
+
+    </head>
+    <body >
+
+
+
+
+    </body>
 </html>

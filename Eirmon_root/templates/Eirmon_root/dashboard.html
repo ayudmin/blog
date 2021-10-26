@@ -12,309 +12,103 @@ Eirmon Shop | Dashboard
         {% endfor %}
     </ul>
 {% endif %}
-{% if agent %}
-    <div class="content">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-12 page-header">
-                    <div class="page-pretitle">Overview</div>
-                    <h2 class="page-title">Dashboard</h2>
+<div class="container-fluid" >
+            <div class="row content">
+                <div class="col-sm-3 sidenav hidden-xs" style="background-color: #aebfa8;">
+                    <h2>Eirmon</h2>
+                    <ul class="nav nav-pills nav-stacked">
+                        <li class="active"><a data-toggle="tab" href="#Dash" style="color:black"><i class="fa fa-home"></i> Dashboard</a></li>
+                        <li><a data-toggle="tab" href="#Age" style="color:black"><i class="fa fa-vcard-o" style="font-size:18px;color:black"></i> Profle</a></li>
+                        <li><a data-toggle="tab" href="#Gender" style="color:black"><i class="fa fa-venus-mars" style="font-size:18px"></i> Exchange</a></li>
+                        <li><a data-toggle="tab" href="#Street" style="color:black"><i class="fa fa-street-view" style="font-size:18px;color:green"></i> Credit</a></li>
+                        <li><a data-toggle="tab" href="#Geo" style="color:black"><i class="fa fa-map-marker" style="font-size:18px;color:orange"></i> Back home</a></li>
+                    </ul>
+                    <br>
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                    <div class="card">
-                        <div class="content">
-                            <div class="row ">
-                                <div class="col-sm-8">
-                                    <div class="detail text-center">
-                                        <p class="detail-subtitle text-center">Points</p>
-                                        <span class="number">{{ user_point }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="footer text-center">
-                                <hr />
-                                <div class="stats">
-                                     Total Points
-                                </div>
-                            </div>
-                        </div>
+                <br>
+                <div class="col-sm-9 tab-content">
+                    <div class="well well-sm" style="background-color: #4eb72b">
+                      <marquee><span style="font-size: 18px; padding-right: 5px; color: #5c68ff;">Exchange rate today 1$ <i class="fa fa-exchange" aria-hidden="true"></i> 450SSP (Market rate)</span><span id="clock">&nbsp;</span></marquee>
+
                     </div>
-                </div>
-                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                    <div class="card">
-                        <div class="content">
-                            <div class="row">
-                                <div class="col-sm-8">
-                                    <div class="detail text-center">
-                                        <p class="detail-subtitle">Balance (SSP)</p>
-                                        <span class="number">{{ user_balance }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="footer text-center">
-                                <hr />
-                                <div class="stats">
-                                    Total Available Balance
-                                </div>
-                            </div>
+                  <div id="Dash" class="well tab-pane fade in active">
+                    <h4>Dashboard</h4>
+                    <p>Hello User, Welcome back! </p>
+                    <div class="row">
+                        <div class="col-sm-5">
+                          <div class="well">
+                            <h4>Balance (<i class="fa fa-usd"></i>)</h4>
+                            <p>$1200</p>
+                          </div>
                         </div>
-                    </div>
-                </div>
-                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                    <div class="card">
-                        <div class="content">
-                            <div class="row">
-                                <div class="col-sm-8">
-                                    <div class="detail text-center">
-                                        <p class="detail-subtitle">BALANCE ($)</p>
-                                        <span class="number">{{ user_usd }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="footer text-center">
-                                <hr />
-                                <div class="stats">
-                                     Total Amount in Dollars
-                                </div>
-                            </div>
+                        <div class="col-sm-5">
+                          <div class="well">
+                            <h4>Points (<i class="fa fa-gift"></i>)</h4>
+                            <p>100+ Million</p>
+                          </div>
                         </div>
+                      </div>
+                  </div>
+                  <div id="Age" class="well tab-pane fade">
+                    <h4>Age</h4>
+                    <p>Age... In my younger and more vulnerable years my father gave me some advice that I've been turning over in my mind ever since. 'Whenever you feel like criticizing anyone,' he told me, 'just remember that all the people in this world haven't had the advantages that you've had.' </p>
+                  </div>
+                  <div id="Gender" class="well tab-pane fade">
+                    <h4>Gender</h4>
+                    <p>Gender... 'How wrong it is for a woman to expect the man to build the world she wants, rather than to create it herself?' - Anais Nin </p>
+                  </div>
+                  <div id="Geo" class="well tab-pane fade">
+                    <h4>Geo Location</h4>
+                    <p>Location... 'But at my back I always hear Time's winged chariot hurrying near.' -Andrew Marvell </p>
+                  </div>
+                  <div id="Street" class="well tab-pane fade">
+                    <h4>Street</h4>
+                    <p>Street... 'Only two things are infinite, the universe and human stupidity, and I'm not sure about the former.' -Albert Einstein </p>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <div class="well">
+                        <p>Text</p>
+                        <p>Text</p>
+                        <p>Text</p>
+                      </div>
                     </div>
-                </div>
-                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                    <div class="card">
-                        <div class="content">
-                            <div class="row">
-                                <div class="col-sm-8">
-                                    <div class="detail text-center">
-                                        <p class="detail-subtitle">Transactions</p>
-                                        <span class="number">{{ transactions }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="footer text-center">
-                                <hr />
-                                <div class="stats">
-                                    Total Number of Transactions
-                                </div>
-                            </div>
+                    <div class="col-sm-4">
+                      <div class="well">
+                        <p>Text</p>
+                        <p>Text</p>
+                        <p>Text</p>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="well">
+                        <p>Text</p>
+                        <p>Text</p>
+                        <p>Text</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div class="col-sm-8">
+                      <div class="well">
+                        <i class="fa fa-quote-left fa-2x fa-pull-left fa-border"></i>
+                        <div id="quoteArea" class="container-fluid">
+                          <div id="quoteItself" class="row text-left"></div>
+                          <div id="quoteAuthor" class="row text-center"></div>
+                          <div class="btn-group pull-right">
+                            <button id="btn2" class="btn btn-primary btnReload"><i class="fa fa-refresh"></i></button>
+                          </div>
                         </div>
+                      </div>
                     </div>
-                </div>
-                <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                    <div class="card">
-                        <div class="content">
-                            <div class="row">
-                                <div class="col-sm-8">
-                                    <div class="detail text-center">
-                                        <p class="detail-subtitle">Agent Balance</p>
-                                        <span class="number">{{ system_balance.total }}</span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="footer text-center">
-                                <hr />
-                                <div class="stats">
-                                    System Balance ({{ system_balance.currency|upper }})
-                                </div>
-                            </div>
-                        </div>
+                    <div class="col-sm-4">
+                      <div class="well">
+                        <i class="fa fa-comments-o fa-2x fa-pull-left fa-border"></i>
+                        <p>Feedback</p>
+                      </div>
                     </div>
-                </div>
-            </div>
-            <div class="row">
-            <div class="col-md-12 page-header">
-                <div class="page-pretitle">OTHERS</div>
-                <h2 class="page-title">Quick links</h2>
-            </div>
-        </div>
-            <div class="card-body">
-            <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Buy Points</button></a>
-            <a href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Shop</button></a>
-            <a href="{% url 'Eirmon_credit:Eirmon_credit_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Credit</button></a>
-            <a href="https://wa.me/+211922876530" target="_blank" ><button type="button" class="btn btn-info mb-2">Request for Deposit</button></a>
-        </div>
-            <div class="row">
-                <div class="col-md-12 page-header">
-                    <div class="page-pretitle">Recent</div>
-                    <h2 class="page-title">Transactions</h2>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12 col-lg-12">
-                    <div class="card">
-                        <div class="card-header">{{ date|date:'d-m-Y' }}</div>
-                        <div class="card-body">
-                            <div class="table-responsive">
-                                <table class="table table-striped">
-                                    <thead>
-                                        <tr>
-                                            <th>ID</th>
-                                            <th>Description</th>
-                                            <th>Date</th>
-                                            <th>Amount</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    {% for transaction in user_transactions %}
-                                        <tr>
-                                            <th scope="row">{{ transaction.id }}</th>
-                                            <td>{{ transaction.description }}</td>
-                                            <td>{{ transaction.date|date:'d-m-Y' }}</td>
-                                            <td>{{ transaction.amount }}</td>
-                                        </tr>
-                                    {% endfor %}
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
+                  </div>
                 </div>
             </div>
         </div>
-    </div>
-    {% else %}
-    <div class="content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 page-header">
-                <div class="page-pretitle">Overview</div>
-                <h2 class="page-title">Dashboard</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                <div class="card">
-                    <div class="content">
-                        <div class="row">
-                            <div class="col-sm-8">
-                                <div class="detail text-center">
-                                    <p class="detail-subtitle">Points</p>
-                                    <span class="number">{{ user_point }}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="footer text-center">
-                            <hr />
-                            <div class="stats ">
-                                Total Available Points
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                <div class="card">
-                    <div class="content">
-                        <div class="row">
-                            <div class="col-sm-8">
-                                <div class="detail text-center">
-                                    <p class="detail-subtitle">Balance (SSP)</p>
-                                    <span class="number">{{ user_balance }}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="footer text-center">
-                            <hr />
-                            <div class="stats">
-                                Total Available Balance
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                <div class="card">
-                    <div class="content">
-                        <div class="row">
-                            <div class="col-sm-8">
-                                <div class="detail text-center">
-                                    <p class="detail-subtitle">BALANCE ($)</p>
-                                    <span class="number">{{ user_usd }}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="footer text-center">
-                            <hr />
-                            <div class="stats">
-                                 Total Amount in Dollars
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-sm-6 col-md-6 col-lg-3 mt-3">
-                <div class="card">
-                    <div class="content">
-                        <div class="row">
-                            <div class="col-sm-8">
-                                <div class="detail text-center">
-                                    <p class="detail-subtitle">Transactions</p>
-                                    <span class="number">{{ transactions }}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="footer text-center">
-                            <hr />
-                            <div class="stats">
-                                Total Number of Transactions
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12 page-header">
-                <div class="page-pretitle">OTHERS</div>
-                <h2 class="page-title">Quick links</h2>
-            </div>
-        </div>
-        <div class="card-body">
-            <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Buy Points</button></a>
-            <a href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Shop</button></a>
-            <a href="{% url 'Eirmon_credit:Eirmon_credit_homepage' %}"><button type="button" class="btn btn-info mb-2" data-bs-toggle="modal" data-bs-target="#exampleModal">Credit</button></a>
-            <a href="https://wa.me/+211922876530" target="_blank" ><button type="button" class="btn btn-info mb-2">Request for Deposit</button></a>
-        </div>
-        <div class="row">
-            <div class="col-md-12 page-header">
-                <div class="page-pretitle">Recent</div>
-                <h2 class="page-title">Transactions</h2>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12 col-lg-12">
-                <div class="card">
-                    <div class="card-header">{{ date|date:'d-m-Y' }}</div>
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped">
-                                <thead>
-                                    <tr>
-                                        <th>ID</th>
-                                        <th>Description</th>
-                                        <th>Date</th>
-                                        <th>Amount</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                {% for transaction in user_transactions %}
-                                    <tr>
-                                        <th scope="row">{{ transaction.id }}</th>
-                                        <td>{{ transaction.description }}</td>
-                                        <td>{{ transaction.date|date:'d-m-Y' }}</td>
-                                        <td>{{ transaction.amount }}</td>
-                                    </tr>
-                                {% endfor %}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-{% endif %}
 {% endblock %}
