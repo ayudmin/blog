@@ -128,3 +128,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 LOGIN_URL = '/login'
 
+try:
+    from . local_settings import *
+except ImportError:
+    print('No local_settings detected, looks like you are on production')
