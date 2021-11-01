@@ -367,11 +367,14 @@ def AgentDebit(request):
     else:
         try:
             agent = Agent.objects.get(user=user)
+            print(agent)
             if agent:
                 username = request.POST['username']
                 try:
                     agent_user = str(user.username)
+                    print(agent_user)
                     withdrawer_user = User.objects.get(username=username)
+                    print(withdrawer_user)
                     withdraw_code = request.POST['code']
                     if withdrawer_user:
                         if user.username != withdrawer_user.username:
@@ -445,7 +448,9 @@ def AgentDebit(request):
                     else:
                         print('No Matching User Found')
                 except ObjectDoesNotExist:
-                    print('No data entered')
+                    print('Invalid or unknown username entered')
+            else:
+                'Unauthorized Access'
         except ObjectDoesNotExist:
             context = {
                 'Forbiden': 'You are not authorized to access this resource',
@@ -462,6 +467,7 @@ def User_Deposit(request):
         return render(request, 'Eirmon_credit/user_deposit.html', context)
     else:
         user = request.user
+        print(user.username)
         username = user.username
         code = request.POST['code']
 
@@ -544,7 +550,7 @@ def User_withdraw(request):
                     if user_is_restricted.is_able:
                         try:
                             user_balance = Balance.objects.get(user=user)
-                            currency = request.POST['currency']
+                            currency = 'dollars'
                             withdraws = Withdraw.objects.all()
                             if withdraws:
                                 for withdraw in withdraws:
@@ -558,18 +564,7 @@ def User_withdraw(request):
                                     new_withdraw_code = withdraw_code
                                     if amount and currency:
                                         try:
-                                            if currency == 'pounds' and amount > 0:
-                                                if user_balance.balance >= amount:
-                                                        withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,amount=amount, currency='pounds')
-                                                        withdraw.save()
-                                                        user_is_restricted.is_able = False
-                                                        user_is_restricted.save()
-                                                else:
-                                                    context = {
-                                                        'error': 'Insufficient funds in Account'
-                                                    }
-                                                    return render(request, 'Eirmon_credit/withdraw.html', context)
-                                            elif currency == 'dollars'  and amount > 0:
+                                            if amount > 0:
                                                 if user_balance.usd_balance >= amount:
                                                         withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,
                                                                                            amount=amount, currency='dollars')
@@ -589,7 +584,7 @@ def User_withdraw(request):
                                             }
                                             return render(request, 'Eirmon_credit/withdraw.html', context)
                                     else:
-                                        print('Both currency and amount must be selected')
+                                        print('Amount must be filled')
                                 else:
                                     print('Code already exists1')
 
@@ -600,18 +595,7 @@ def User_withdraw(request):
                                         new_withdraw_code = withdraw_code
                                     new_withdraw_code
                                     try:
-                                        if currency == 'pounds' and amount > 0:
-                                            if user_balance.balance >= amount:
-                                                withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,amount=amount, currency='pounds')
-                                                withdraw.save()
-                                                user_is_restricted.is_able = False
-                                                user_is_restricted.save()
-                                            else:
-                                                context = {
-                                                    'error': 'Insufficient funds in Account'
-                                                }
-                                                return render(request, 'Eirmon_credit/withdraw.html', context)
-                                        elif currency == 'dollars'  and amount > 0:
+                                        if amount > 0:
                                             if user_balance.usd_balance >= amount:
                                                 withdraw = Withdraw.objects.create(user=user, code=new_withdraw_code,
                                                                                    amount=amount, currency='dollars')
@@ -631,7 +615,7 @@ def User_withdraw(request):
                                         }
                                         return render(request, 'Eirmon_credit/withdraw.html', context)
                                 else:
-                                    print('Both currency and amount must be selected')
+                                    print('Amount must be selected')
                         except:
                             context = {
                                 'error': error

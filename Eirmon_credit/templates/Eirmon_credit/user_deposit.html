@@ -1,63 +1,56 @@
-{% extends 'dashboard_base.html' %}
+{% extends 'base2.html' %}
 {% block title %}
 Eirmon Shop | Credit
 {% endblock title %}
 {% block content %}
-<div class="content">
-    <div class="container">
-        <div class="row">
-            <div class="col-md-12 page-header">
-                <div class="page-pretitle">Overview</div>
-                <h2 class="page-title">Deposit</h2>
-            </div>
+<div class="bg-gray-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8" >
+        <div class="sm:mx-auto sm:w-full sm:max-w-md">
+            <h2 class="mt-6 text-center text-3xl leading-9 font-extrabold text-gray-900">Deposit Form</h2>
         </div>
-        <div class="row" style="margin-top: 10px;">
-            <div class="col-lg-6">
-                <div class="card">
-                    <div class="card-header">Deposit To Account </div>
-                    <div class="card-body">
-                        <h5 class="card-title">Code</h5>
-                         {% if error %}
-                            <div class="mb-6">
-                                    <div style="transition: transform 200ms ease 0s, opacity 200ms ease 0s; opacity: 1;">
-                                        <div class="rounded-md bg-red-600 p-4 mb-3">
-                                            <div class="flex">
-                                                <div class="flex-shrink-0">
-                                                    <svg class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
-                                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd">
-                                                        </path>
-                                                    </svg>
-                                                </div>
-                                                <div class="ml-3">
-                                                    <p class="text-sm font-medium text-white">{{ error }}</p>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
+        <div class="mt-8 sm:mx-auto sm:w-full sm:max-w-md mrl">
+            <div class="bg-white py-8 px-4 shadow sm:rounded-lg sm:px-10 rounded-md">
+                <div class="mt-6">
+                    <div class="mt-6 grid grid-cols-1 gap-3">
+                          {% if error %}
+                                <div class="mb-6">
+                    <div style="transition: transform 200ms ease 0s, opacity 200ms ease 0s; opacity: 1;">
+                        <div class="rounded-md bg-red-600 p-4 mb-3">
+                            <div class="flex">
+                                <div class="flex-shrink-0">
+                                    <svg class="h-5 w-5 text-white" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd">
+
+                                        </path>
+                                    </svg>
                                 </div>
-                         {% endif %}
-                        <form accept-charset="utf-8" method="POST">
+                                <div class="ml-3">
+                                    <p class="text-sm font-medium text-white">{{ error }}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                          {% endif %}
+                        <form method="POST">
                             {% csrf_token %}
-                            <div class="row g-2">
-                                <div class="col">
-                                    <label for="code" class="form-label sr-only"></label>
-                                    <input name="code" type="text" placeholder="Enter Code" class="form-control">
+                            <div class="mb-5 sm:col-span-6">
+                                <label for="code" class="block  font-medium leading-5 text-gray-700" style="font-size:18px;">Code</label>
+                                <div class="mt-1 rounded-md shadow-sm">
+                                    <input name="code" type="text" id="code" class="appearance-none block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm " value="">
                                 </div>
-                                <div class="col">
-                                    <button type="submit" class="btn btn-primary">Deposit</button>
-                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <span class="block  rounded-md shadow-sm">
+                                    <button type="submit" class=" flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-500 focus:outline-none focus:border-red-700 focus:shadow-outline-red active:bg-red-700 transition duration-150 ease-in-out">Deposit</button>
+                                </span>
                             </div>
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="card-body">
-          <p class="card-title">Other Businesses.</p>
-          <a href="https://wa.me/+211922876530" target="_blank" ><button type="button" class="btn btn-info mb-2">Request for Deposit</button></a>
-          <a href="{% url 'Eirmon_root:Eirmon_root_dashboardpage' %}"><button type="button" class="btn btn-info mb-2">Dashboard</button></a>
-          <a href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}"><button type="button" class="btn btn-info mb-2">Exchange</button></a>
-        </div>
-    </div>
 </div>
+<div class="bg-gray-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8" ></div>
+<div class="bg-gray-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8" ></div>
+<div class="bg-gray-100 flex flex-col justify-center py-12 sm:px-6 lg:px-8" ></div>
 {% endblock %}

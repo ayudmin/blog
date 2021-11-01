@@ -12,7 +12,7 @@
                     </div>
                     <div class="-mr-2 -my-2 md:hidden">
                         <button type="button" id="mobiledropdown" onclick="mobiledropdown()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                            <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24" style="background-color: white;">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
                             </svg>
                         </button>
@@ -20,8 +20,8 @@
                     {% if user.is_authenticated %}
                     <nav class="hidden md:flex space-x-10">
                         <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="{% url 'Eirmon_root:Eirmon_root_dashboardpage' %}">Dashboard</a>
-                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="">Shop</a>
-                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2" style="font-size: 18px;" href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}">Exchange</a>
+                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="{% url 'Eirmon_shop:Eirmon_shop_homepage' %}">Shop</a>
+                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2" style="font-size: 18px;" href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}">Transactions</a>
                     </nav>
                     {% endif %}
                     <div class="hidden md:flex items-center justify-end space-x-8 md:flex-1 lg:w-0">
@@ -57,7 +57,7 @@
                                             <p class="h-8 w-auto" src="/static/media/logo.b070938f.svg" alt="Eirmon">Eirmon</p></a>
                                             <div class="-mr-2">
                                                 <button type="button" id="mobiledropdown" onclick="mobiledropdown()" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
-                                                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
+                                                    <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24" style="background-color: white;">
                                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                                                     </svg>
                                                 </button>
@@ -78,7 +78,7 @@
                                                 </div>
                                                 <div class="cursor-pointer -m-3 p-3 flex items-center space-x-3 rounded-md  transition ease-in-out duration-150">
                                                     <div class="text-base leading-6 font-medium text-gray-900">
-                                                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}">Exchange</a>
+                                                        <a class="text-base leading-6 font-medium text-gray-700 hover:text-gray-900 focus:outline-none focus:text-gray-900 transition ease-in-out duration-150 hover:bg-gray-200 rounded px-4 py-2"  style="font-size: 18px;" href="{% url 'Eirmon_exchange:Eirmon_exchange_homepage' %}">Transactions</a>
                                                     </div>
                                                 </div>
                                             </nav>
