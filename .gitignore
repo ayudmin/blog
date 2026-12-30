@@ -1,0 +1,4 @@
+venv
+blog-env/
+/blog-env
+__pycache__
